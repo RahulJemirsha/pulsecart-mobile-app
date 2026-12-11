@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf9f5">
+    <title>PulseCart — wireframe board</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;600;700;800&display=swap");
+      :root { --ink:#24231f; --muted:#77746c; --paper:#faf9f5; --line:#dfdcd4; --lime:#d7ed76; --lav:#e8e1f3; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:#eeece5; color:var(--ink); font-family:"DM Sans",sans-serif; }
+      header { position:sticky; z-index:2; top:0; display:flex; align-items:center; justify-content:space-between; padding:17px 4vw; border-bottom:1px solid var(--line); background:var(--paper); }
+      .brand { font:800 19px Manrope,sans-serif; letter-spacing:-1px; }
+      .brand i { display:inline-grid; width:27px; height:27px; place-items:center; margin-right:5px; border-radius:9px 9px 9px 3px; background:var(--lime); font-style:normal; }
+      header small { color:var(--muted); font-size:11px; }
+      main { max-width:1380px; margin:auto; padding:32px 4vw 55px; }
+      .board-title { display:flex; align-items:end; justify-content:space-between; margin-bottom:26px; }
+      .board-title p { margin:0 0 8px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:1.6px; }
+      h1 { margin:0; font:600 clamp(28px,4vw,42px) Manrope,sans-serif; letter-spacing:-1.6px; }
+      .board-title a { padding:11px 15px; background:var(--ink); color:white; font-size:11px; text-decoration:none; }
+      .board { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; }
+      .board + .board { margin-top:17px; }
+      .frame { overflow:hidden; border:1px solid #dcd9d1; border-radius:5px; background:var(--paper); box-shadow:0 4px 14px #26231b0b; }
+      .frame-head { display:flex; justify-content:space-between; padding:12px 14px; border-bottom:1px solid var(--line); color:var(--muted); font-size:10px; }
+      .frame-head strong { color:var(--ink); font-size:11px; }
+      .mini { min-height:390px; padding:16px; }
+      .mini-logo { font:800 13px Manrope,sans-serif; }
+      .mini-logo b { display:inline-grid; width:19px; height:19px; place-items:center; margin-right:3px; border-radius:6px; background:var(--lime); }
+      .mini-nav { display:flex; justify-content:space-between; margin:12px -16px 14px; padding:9px 16px; border-block:1px solid var(--line); color:var(--muted); font-size:8px; }
+      .mini-hero { position:relative; min-height:135px; overflow:hidden; padding:18px; background:var(--lav); }
+      .mini-hero p { margin:0 0 8px; color:var(--muted); font-size:7px; letter-spacing:1px; }
+      .mini-hero h2 { margin:0; font:600 21px/1.1 Manrope,sans-serif; letter-spacing:-.6px; }
+      .mini-hero .circle { position:absolute; top:16px; right:17px; width:83px; height:83px; border-radius:50%; background:#f7ae85; }
+      .mini-hero .bag { position:absolute; top:36px; right:40px; width:38px; height:58px; border-radius:4px 4px 12px 12px; background:#fffdf6; }
+      .mini-hero .bag:before { position:absolute; top:-11px; left:9px; width:17px; height:12px; border:3px solid #fffdf6; border-bottom:0; border-radius:12px 12px 0 0; content:""; }
+      .mini-hero button { position:relative; z-index:1; margin-top:12px; padding:7px 10px; border:0; background:var(--ink); color:white; font-size:8px; }
+      .mini-label { margin:17px 0 10px; font:600 14px Manrope,sans-serif; }
+      .mini-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+      .mini-product { min-width:0; }
+      .mini-product .image { height:85px; display:grid; place-items:center; background:#efede6; color:#aaa69b; font-size:22px; }
+      .mini-product small { display:block; margin-top:7px; color:var(--muted); font-size:7px; }
+      .mini-product b { display:block; overflow:hidden; margin-top:4px; font-size:8px; text-overflow:ellipsis; white-space:nowrap; }
+      .wire-auth { min-height:390px; display:grid; grid-template-columns:1fr 1fr; }
+      .auth-art { display:flex; flex-direction:column; justify-content:center; padding:16px; background:var(--lav); }
+      .auth-art h2 { margin:20px 0 0; font:600 21px Manrope,sans-serif; }
+      .auth-form { display:flex; flex-direction:column; justify-content:center; padding:16px; }
+      .auth-form h3 { margin:0 0 8px; font:600 16px Manrope,sans-serif; }
+      .auth-form p { color:var(--muted); font-size:8px; }
+      .input { height:27px; margin-top:13px; padding:7px; border:1px solid var(--line); color:#aaa69b; font-size:8px; }
+      .wire-button { margin-top:14px; padding:9px; background:var(--ink); color:#fff; font-size:8px; text-align:center; }
+      .detail-wire { min-height:390px; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:center; }
+      .detail-image { height:235px; display:grid; place-items:center; background:#efede6; color:#aaa69b; font-size:48px; }
+      .detail-info h2 { font:600 18px/1.25 Manrope,sans-serif; }
+      .detail-info p { color:var(--muted); font-size:8px; line-height:1.7; }
+      .price { font-weight:700; }
+      .setting-wire { min-height:390px; max-width:340px; margin:auto; padding:28px 16px; }
+      .setting-wire h2 { font:600 22px Manrope,sans-serif; }
+      .pref { display:flex; align-items:center; justify-content:space-between; padding:15px 0; border-bottom:1px solid var(--line); font-size:9px; }
+      .switch { width:29px; height:16px; padding:2px; border-radius:20px; background:#77842e; }
+      .switch:after { display:block; width:12px; height:12px; margin-left:13px; border-radius:50%; background:white; content:""; }
+      .profile-wire { min-height:390px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+      .avatar { width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:var(--lime); font-size:20px; }
+      .profile-wire h2 { font:600 19px Manrope,sans-serif; }
+      .profile-wire p { color:var(--muted); font-size:9px; }
+      .profile-link { width:75%; margin-top:8px; padding:11px; border:1px solid var(--line); font-size:9px; text-align:left; }
+      .notification-wire { min-height:390px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+      .notification-wire .bell { width:58px; height:58px; display:grid; place-items:center; border-radius:50%; background:var(--lime); font-size:24px; }
+      .notification-wire h2 { font:600 19px Manrope,sans-serif; }
+      .notification-wire p { max-width:220px; color:var(--muted); font-size:9px; line-height:1.6; }
+      .notification-wire .wire-button { width:180px; }
+      footer { padding:16px 4vw; border-top:1px solid var(--line); color:var(--muted); font-size:10px; text-align:center; }
+      @media(max-width:850px) { .board { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+      @media(max-width:540px) { header { padding-inline:17px; } main { padding:24px 14px 40px; } .board { grid-template-columns:1fr; } .mini,.wire-auth,.detail-wire,.setting-wire,.profile-wire,.notification-wire { min-height:360px; } .board-title { align-items:start; gap:12px; flex-direction:column; } }
+      @media print { body { background:#fff; } header { position:static; } main { max-width:none; padding:14px; } .board { grid-template-columns:repeat(2,1fr); gap:9px; } .frame { break-inside:avoid; box-shadow:none; } .mini,.wire-auth,.detail-wire,.setting-wire,.profile-wire,.notification-wire { min-height:310px; } .board-title a { display:none; } }
+    </style>
+  </head>
+  <body>
+    <header><span class="brand"><i>p</i> pulse<span style="color:#77746c;font-weight:500">cart</span></span><small>PRODUCT WIREFRAMES &nbsp;·&nbsp; V1.0</small></header>
+    <main>
+      <div class="board-title"><div><p>THE SHOPPING EXPERIENCE</p><h1>PulseCart screen board</h1></div><a href="./index.html">Open interactive preview ↗</a></div>
+      <section class="board" aria-label="PulseCart wireframe board one">
+        <article class="frame"><div class="frame-head"><strong>01 &nbsp; HOME FEED</strong><span>DISCOVER</span></div><div class="mini"><div class="mini-logo"><b>p</b> pulsecart</div><div class="mini-nav"><span>Discover</span><span>Favorites ♡</span><span>•••</span></div><div class="mini-hero"><p>THE PULSECART EDIT</p><h2>Make room for<br>something lovely.</h2><button>Explore the edit ↘</button><i class="circle"></i><i class="bag"></i></div><h3 class="mini-label">Good things, lately</h3><div class="mini-grid"><div class="mini-product"><div class="image">✧</div><small>HOME</small><b>Everyday ceramic</b></div><div class="mini-product"><div class="image">◇</div><small>STYLE</small><b>Weekend essential</b></div><div class="mini-product"><div class="image">✳</div><small>FINDS</small><b>A little something</b></div></div></div></article>
+        <article class="frame"><div class="frame-head"><strong>02 &nbsp; CREATE ACCOUNT</strong><span>ONBOARDING</span></div><div class="wire-auth"><div class="auth-art"><div class="mini-logo"><b>p</b> pulsecart</div><h2>Find your next<br>favorite thing.</h2></div><div class="auth-form"><h3>Join the good finds.</h3><p>Make an account to save the things you love.</p><span class="input">Your name</span><span class="input">Email address</span><span class="input">Password</span><span class="wire-button">Create account →</span><p>Already have an account? Sign in</p></div></div></article>
+        <article class="frame"><div class="frame-head"><strong>03 &nbsp; SIGN IN</strong><span>ONBOARDING</span></div><div class="wire-auth"><div class="auth-art"><div class="mini-logo"><b>p</b> pulsecart</div><h2>Your good finds<br>are waiting.</h2></div><div class="auth-form"><h3>Sign in to PulseCart.</h3><p>Enter your email and password.</p><span class="input">Email address</span><span class="input">Password</span><span class="wire-button">Sign in →</span><p>New to PulseCart? Create an account</p></div></div></article>
+        <article class="frame"><div class="frame-head"><strong>04 &nbsp; ITEM DETAIL</strong><span>PRODUCT</span></div><div class="detail-wire"><div class="detail-image">◇</div><div class="detail-info"><small>HOME &nbsp;·&nbsp; ★ 4.8</small><h2>A considered little detail.</h2><div class="price">$24.00</div><p>A well-loved find, thoughtfully chosen for everyday life. Details that make a difference.</p><div class="wire-button">♡ Save to favorites</div><p>← Back to the edit</p></div></div></article>
+        <article class="frame"><div class="frame-head"><strong>05 &nbsp; SETTINGS</strong><span>PREFERENCES</span></div><div class="setting-wire"><small>MAKE IT YOURS</small><h2>Your preferences.</h2><div class="pref"><span>Email updates<br><small>New finds, every so often</small></span><i class="switch"></i></div><div class="pref"><span>Personalized picks<br><small>A tailored edit for you</small></span><i class="switch"></i></div><div class="pref"><span>Price display<br><small>USD — US Dollar</small></span><span>⌄</span></div><div class="wire-button">Save preferences →</div></div></article>
+      </section>
+      <section class="board" aria-label="PulseCart wireframe board two">
+        <article class="frame"><div class="frame-head"><strong>06 &nbsp; PROFILE & FAVORITES</strong><span>ACCOUNT</span></div><div class="profile-wire"><div class="avatar">A</div><h2>Your little corner.</h2><p>alex@example.com</p><span class="profile-link">♡ &nbsp; Your favorites</span><span class="profile-link">⚙ &nbsp; Preferences</span><span class="profile-link">♧ &nbsp; Notifications</span></div></article>
+        <article class="frame"><div class="frame-head"><strong>07 &nbsp; NOTIFICATIONS</strong><span>PERMISSIONS</span></div><div class="notification-wire"><div class="bell">♧</div><h2>A gentle heads-up.</h2><p>Set up browser notifications and send yourself a little test alert.</p><span class="wire-button">Enable notifications</span><span class="wire-button" style="background:transparent;color:#24231f;border:1px solid #dfdcd4">Send test alert</span></div></article>
+        <article class="frame"><div class="frame-head"><strong>08 &nbsp; PERSISTENCE</strong><span>LOCAL STORAGE</span></div><div class="setting-wire"><small>STAYS WITH YOU</small><h2>Your finds, saved.</h2><div class="pref"><span>♡ &nbsp; Saved favorites</span><span>Local</span></div><div class="pref"><span>◉ &nbsp; Profile details</span><span>Local</span></div><div class="pref"><span>⚙ &nbsp; Preferences</span><span>Local</span></div><p style="color:#77746c;font-size:9px;line-height:1.7">Your account demo, saved items, and settings remain on this browser after refresh. Nothing is sent to a PulseCart server.</p></div></article>
+        <article class="frame"><div class="frame-head"><strong>09 &nbsp; CATALOG DATA</strong><span>EXTERNAL API</span></div><div class="setting-wire"><small>THE PULSECART EDIT</small><h2>Fresh finds.</h2><div class="mini-grid" style="margin-top:20px"><div class="mini-product"><div class="image">✧</div><small>API ITEM 01</small></div><div class="mini-product"><div class="image">◇</div><small>API ITEM 02</small></div><div class="mini-product"><div class="image">✳</div><small>API ITEM 03</small></div></div><p style="color:#77746c;font-size:9px;line-height:1.7">Six products load from Fake Store API. A friendly retry state appears if the catalog is unavailable.</p></div></article>
+      </section>
+    </main>
+    <footer>PulseCart · A little joy, delivered. &nbsp;·&nbsp; Print this page to capture the whole board.</footer>
+  </body>
+</html>

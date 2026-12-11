@@ -1,0 +1,17 @@
+{
+  "name": "pulsecart-mobile-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A responsive PulseCart shopping app prototype and interactive wireframe board.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js"
+  },
+  "bugs": {
+    "url": "https://github.com/RahulJemirsha/pulsecart-mobile-app/issues"
+  },
+  "homepage": "https://github.com/RahulJemirsha/pulsecart-mobile-app#readme",
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
